@@ -5,7 +5,7 @@ RUN go build \
     -o alertmanager-to-bigquery \
     -ldflags "-X main.Commit=$COMMIT_HASH -X 'main.BuildTime=`date '+%b %_d %Y, %H:%M:%S'`'" \
     ./cmd/alertmanager-to-bigquery
-RUN go install github.com/mitranim/gow@latest
+RUN go install github.com/mitranim/gow@3b8e4d082711cd6f5ce5139450fcb3d01613c546
 ENTRYPOINT ["gow", "run", "./cmd/alertmanager-to-bigquery"]
 
 
