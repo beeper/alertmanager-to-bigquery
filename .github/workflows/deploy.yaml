@@ -4,7 +4,7 @@ on:
   push:
 
 env:
-  GO_VERSION: "1.20"
+  GO_VERSION: "1.27"
   CI_REGISTRY_IMAGE: "${{ secrets.CI_REGISTRY }}/alertmanager-to-bigquery"
 
 jobs:
