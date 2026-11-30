@@ -1,6 +1,8 @@
 module github.com/beeper/alertmanager-to-bigquery
 
-go 1.20
+go 1.27.0
+
+toolchain go1.27.4
 
 require (
 	cloud.google.com/go/bigquery v1.8.0

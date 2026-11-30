@@ -1,4 +1,4 @@
-FROM golang:1.20-alpine3.17 as development
+FROM golang:1.27-alpine3.24 as development
 WORKDIR /build
 COPY . /build
 RUN go build \
@@ -9,7 +9,7 @@ RUN go install github.com/mitranim/gow@latest
 ENTRYPOINT ["gow", "run", "./cmd/alertmanager-to-bigquery"]
 
 
-FROM alpine:3.17
+FROM alpine:3.24
 RUN apk add --no-cache ca-certificates
 COPY --from=development /build/alertmanager-to-bigquery /alertmanager-to-bigquery
 ENTRYPOINT ["/alertmanager-to-bigquery"]
