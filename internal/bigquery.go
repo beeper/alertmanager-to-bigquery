@@ -22,9 +22,9 @@ func (c BigQueryAlert) Save() (row map[string]bigquery.Value, insertID string, e
 }
 
 func getBigQueryTableInserter(cfg config.BigQueryConfig) (*bigquery.Inserter, error) {
-	creds, err := google.CredentialsFromJSON(
+	creds, err := google.CredentialsFromJSONWithType(
 		context.Background(),
-		[]byte(cfg.CredentialsJSON), bigquery.Scope, BigQueryInsertScope,
+		[]byte(cfg.CredentialsJSON), google.ServiceAccount, bigquery.Scope, BigQueryInsertScope,
 	)
 	if err != nil {
 		return nil, err
